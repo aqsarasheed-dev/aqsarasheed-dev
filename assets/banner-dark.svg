@@ -1,175 +1,205 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="360" viewBox="0 0 1200 360">
+
   <defs>
     <!-- Background -->
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#061311"/>
-      <stop offset="50%" stop-color="#0B2420"/>
-      <stop offset="100%" stop-color="#071714"/>
+      <stop offset="0%" stop-color="#100B1F"/>
+      <stop offset="50%" stop-color="#1B1031"/>
+      <stop offset="100%" stop-color="#071D29"/>
     </linearGradient>
 
-    <!-- Emerald glow -->
-    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="55%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#A3E635"/>
+    <!-- Neon gradient -->
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#B44CFF"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
     </linearGradient>
 
-    <radialGradient id="ambient">
-      <stop offset="0%" stop-color="#10B981" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="pinkGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
 
-    <!-- Glow filters -->
-    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
+    <!-- Neon glow -->
+    <filter id="glowPink" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feFlood flood-color="#FF2E93" flood-opacity="0.9"/>
+      <feComposite in2="blur" operator="in"/>
       <feMerge>
-        <feMergeNode in="blur"/>
+        <feMergeNode/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="13" result="blur"/>
+    <filter id="glowCyan" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#00F5D4" flood-opacity="0.9"/>
+      <feComposite in2="blur" operator="in"/>
       <feMerge>
-        <feMergeNode in="blur"/>
+        <feMergeNode/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#34D399" stroke-opacity=".07" stroke-width="1"/>
-    </pattern>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+
+    <!-- Subtle animation -->
+    <style>
+      .pulse {
+        animation: pulse 2.5s ease-in-out infinite;
+      }
+      .pulse2 {
+        animation: pulse 3.5s ease-in-out infinite alternate;
+      }
+      .float {
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: .45; }
+        50% { opacity: 1; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+    </style>
   </defs>
 
   <!-- Main background -->
-  <rect width="1200" height="360" rx="24" fill="url(#background)"/>
-  <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#background)"/>
 
-  <!-- Ambient light -->
-  <ellipse cx="930" cy="170" rx="300" ry="230" fill="url(#ambient)"/>
-  <ellipse cx="180" cy="340" rx="260" ry="100" fill="url(#ambient)"/>
+  <!-- Ambient glow -->
+  <ellipse cx="1000" cy="160" rx="230" ry="160"
+           fill="#00F5D4" opacity=".07" filter="url(#softGlow)"/>
+  <ellipse cx="230" cy="100" rx="220" ry="150"
+           fill="#FF2E93" opacity=".08" filter="url(#softGlow)"/>
 
-  <!-- Decorative circuit lines -->
-  <g fill="none" stroke="#10B981" stroke-width="1.5" opacity=".28">
-    <path d="M720 55H825V95H900"/>
-    <path d="M780 285H860V250H950"/>
-    <path d="M1030 55V100H1100V140"/>
-    <path d="M1080 275V235H1150"/>
-    <path d="M720 190H770V220H820"/>
-    <path d="M920 25V55H970"/>
+  <!-- Cyber grid -->
+  <g stroke="#A855F7" stroke-width=".7" opacity=".12">
+    <path d="M0 60H1200 M0 120H1200 M0 180H1200 M0 240H1200 M0 300H1200"/>
+    <path d="M100 0V360 M200 0V360 M300 0V360 M400 0V360
+             M500 0V360 M600 0V360 M700 0V360 M800 0V360
+             M900 0V360 M1000 0V360 M1100 0V360"/>
   </g>
 
-  <!-- Circuit connection points -->
-  <g fill="#34D399" filter="url(#softGlow)">
-    <circle cx="825" cy="55" r="3"/>
-    <circle cx="900" cy="95" r="4"/>
-    <circle cx="860" cy="285" r="3"/>
-    <circle cx="950" cy="250" r="4"/>
-    <circle cx="1100" cy="140" r="4"/>
-    <circle cx="1150" cy="275" r="3"/>
-    <circle cx="820" cy="220" r="3"/>
+  <!-- Decorative neon lines -->
+  <path d="M0 28H300 L320 48H500"
+        fill="none" stroke="#FF2E93" stroke-width="1.5"
+        opacity=".65" filter="url(#glowPink)"/>
+
+  <path d="M800 330H970 L990 310H1200"
+        fill="none" stroke="#00F5D4" stroke-width="1.5"
+        opacity=".7" filter="url(#glowCyan)"/>
+
+  <!-- Right-side AI network -->
+  <g fill="none" stroke="url(#neon)" stroke-width="1.7" opacity=".8">
+    <path d="M850 95L940 140L1040 75L1130 130L1080 235L970 260L850 195Z"/>
+    <path d="M940 140L970 260"/>
+    <path d="M1040 75L1080 235"/>
+    <path d="M850 195L940 140"/>
+    <path d="M940 140L1130 130"/>
+    <path d="M970 260L1130 130"/>
   </g>
 
-  <!-- AI neural network -->
-  <g fill="none" stroke="url(#emerald)" stroke-width="2" opacity=".7">
-    <path d="M890 125L970 85L1050 125L1120 80"/>
-    <path d="M890 125L940 205L1030 175L1120 225"/>
-    <path d="M970 85L1030 175L1050 125"/>
-    <path d="M940 205L1000 280L1120 225"/>
-    <path d="M1050 125L1120 225"/>
-    <path d="M1030 175L1000 280"/>
+  <!-- Network glow nodes -->
+  <g class="pulse">
+    <circle cx="850" cy="95" r="8" fill="#FF2E93" filter="url(#glowPink)"/>
+    <circle cx="940" cy="140" r="9" fill="#00F5D4" filter="url(#glowCyan)"/>
+    <circle cx="1040" cy="75" r="7" fill="#FF2E93" filter="url(#glowPink)"/>
+    <circle cx="1130" cy="130" r="9" fill="#00F5D4" filter="url(#glowCyan)"/>
+    <circle cx="1080" cy="235" r="8" fill="#FF2E93" filter="url(#glowPink)"/>
+    <circle cx="970" cy="260" r="8" fill="#00F5D4" filter="url(#glowCyan)"/>
+    <circle cx="850" cy="195" r="6" fill="#FF2E93" filter="url(#glowPink)"/>
   </g>
 
-  <!-- Neural network nodes -->
-  <g fill="#A3E635" filter="url(#strongGlow)">
-    <circle cx="890" cy="125" r="5"/>
-    <circle cx="970" cy="85" r="6"/>
-    <circle cx="1050" cy="125" r="7"/>
-    <circle cx="1120" cy="80" r="4"/>
-    <circle cx="940" cy="205" r="6"/>
-    <circle cx="1030" cy="175" r="8"/>
-    <circle cx="1120" cy="225" r="6"/>
-    <circle cx="1000" cy="280" r="5"/>
+  <!-- Floating decorative particles -->
+  <g class="pulse2">
+    <circle cx="790" cy="65" r="2" fill="#00F5D4"/>
+    <circle cx="1155" cy="70" r="3" fill="#FF2E93"/>
+    <circle cx="1160" cy="275" r="2" fill="#00F5D4"/>
+    <circle cx="820" cy="285" r="3" fill="#FF2E93"/>
+    <circle cx="730" cy="110" r="2" fill="#00F5D4"/>
   </g>
 
-  <!-- Large subtle AI orbit -->
-  <circle cx="1020" cy="175" r="125"
-          fill="none" stroke="#34D399"
-          stroke-width="1" stroke-opacity=".16"
-          stroke-dasharray="5 12"/>
+  <!-- Main text -->
+  <g font-family="Arial, Helvetica, sans-serif">
 
-  <circle cx="1020" cy="175" r="145"
-          fill="none" stroke="#A3E635"
-          stroke-width="1" stroke-opacity=".10"
-          stroke-dasharray="2 15"/>
+    <rect x="65" y="43" width="175" height="29" rx="14"
+          fill="#FF2E93" fill-opacity=".12"
+          stroke="#FF2E93" stroke-opacity=".8"/>
 
-  <!-- Top status badge -->
-  <rect x="64" y="48" width="180" height="32" rx="16"
-        fill="#10B981" fill-opacity=".12"
-        stroke="#34D399" stroke-opacity=".65"/>
+    <circle cx="83" cy="57" r="4" fill="#00F5D4"
+            filter="url(#glowCyan)"/>
 
-  <circle cx="83" cy="64" r="4" fill="#A3E635" filter="url(#softGlow)"/>
+    <text x="97" y="62" font-size="11" font-weight="bold"
+          letter-spacing="2" fill="#FF8BC4">
+      AGENTIC AI ENGINEERING
+    </text>
 
-  <text x="99" y="69"
-        font-family="Arial, sans-serif"
-        font-size="12"
-        font-weight="bold"
-        letter-spacing="2"
-        fill="#A7F3D0">AGENTIC AI</text>
+    <text x="65" y="151" font-size="58"
+          font-weight="bold" letter-spacing="1.5"
+          fill="#F8F7FF">
+      AQSA RASHEED
+    </text>
 
-  <!-- Main name -->
-  <text x="64" y="153"
-        font-family="Arial, sans-serif"
-        font-size="57"
-        font-weight="bold"
-        letter-spacing="1"
-        fill="#F0FDF4">AQSA RASHEED</text>
+    <!-- Underline glow -->
+    <rect x="65" y="171" width="460" height="3"
+          rx="2" fill="url(#neon)" filter="url(#glowPink)"/>
 
-  <!-- Underline -->
-  <rect x="66" y="174" width="440" height="3" rx="2" fill="url(#emerald)" filter="url(#softGlow)"/>
+    <text x="65" y="215" font-size="24"
+          font-weight="bold" fill="#FF5EAB"
+          filter="url(#glowPink)">
+      Aspiring Agentic AI Engineer
+    </text>
 
-  <!-- Role -->
-  <text x="64" y="218"
-        font-family="Arial, sans-serif"
-        font-size="25"
-        font-weight="bold"
-        fill="#34D399">Aspiring Agentic AI Engineer</text>
+    <text x="65" y="250" font-size="15"
+          fill="#D8D4E8">
+      Designing intelligent agents &amp; multi-agent AI systems
+    </text>
 
-  <!-- Description -->
-  <text x="64" y="253"
-        font-family="Arial, sans-serif"
-        font-size="16"
-        fill="#C6DAD2">Building intelligent agents, RAG systems &amp; multi-agent workflows</text>
+    <!-- Technology labels -->
+    <g font-size="13" font-weight="bold" text-anchor="middle">
 
-  <!-- Technology tags -->
-  <g font-family="Arial, sans-serif" font-size="13" font-weight="bold">
-    <rect x="64" y="282" width="112" height="32" rx="8"
-          fill="#10B981" fill-opacity=".14" stroke="#34D399" stroke-opacity=".7"/>
-    <text x="120" y="303" text-anchor="middle" fill="#A7F3D0">LangChain</text>
+      <rect x="65" y="282" width="112" height="34" rx="8"
+            fill="#FF2E93" fill-opacity=".12"
+            stroke="#FF2E93"/>
+      <text x="121" y="304" fill="#FF9BCB">LangChain</text>
 
-    <rect x="188" y="282" width="112" height="32" rx="8"
-          fill="#10B981" fill-opacity=".14" stroke="#34D399" stroke-opacity=".7"/>
-    <text x="244" y="303" text-anchor="middle" fill="#A7F3D0">LangGraph</text>
+      <rect x="190" y="282" width="112" height="34" rx="8"
+            fill="#00F5D4" fill-opacity=".09"
+            stroke="#00F5D4"/>
+      <text x="246" y="304" fill="#75FFF0">LangGraph</text>
 
-    <rect x="312" y="282" width="76" height="32" rx="8"
-          fill="#10B981" fill-opacity=".14" stroke="#34D399" stroke-opacity=".7"/>
-    <text x="350" y="303" text-anchor="middle" fill="#A7F3D0">RAG</text>
+      <rect x="315" y="282" width="70" height="34" rx="8"
+            fill="#A855F7" fill-opacity=".15"
+            stroke="#B44CFF"/>
+      <text x="350" y="304" fill="#D8B4FE">RAG</text>
 
-    <rect x="400" y="282" width="105" height="32" rx="8"
-          fill="#A3E635" fill-opacity=".10" stroke="#A3E635" stroke-opacity=".7"/>
-    <text x="452" y="303" text-anchor="middle" fill="#D9F99D">LangSmith</text>
+      <rect x="398" y="282" width="112" height="34" rx="8"
+            fill="#00F5D4" fill-opacity=".09"
+            stroke="#00F5D4"/>
+      <text x="454" y="304" fill="#75FFF0">LangSmith</text>
+
+    </g>
   </g>
 
   <!-- Location -->
-  <text x="1138" y="330"
+  <text x="1135" y="330" text-anchor="end"
         font-family="Arial, sans-serif"
-        font-size="12"
-        letter-spacing="2"
-        fill="#86A99A"
-        text-anchor="end">LAHORE · PAKISTAN</text>
+        font-size="12" letter-spacing="2"
+        fill="#A9A1BD">
+    LAHORE · PAKISTAN
+  </text>
 
   <!-- Border -->
-  <rect x=".75" y=".75" width="1198.5" height="358.5"
-        rx="24" fill="none" stroke="#34D399" stroke-opacity=".22"/>
+  <rect x="1" y="1" width="1198" height="358"
+        rx="22" fill="none"
+        stroke="url(#neon)" stroke-opacity=".65"
+        stroke-width="1.5"/>
+
 </svg>
