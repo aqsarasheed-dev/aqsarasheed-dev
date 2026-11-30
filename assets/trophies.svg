@@ -1,265 +1,470 @@
-<svg width="900" height="320" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+
+<svg
+  width="900"
+  height="340"
+  viewBox="0 0 900 340"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Aqsa Rasheed - Agentic AI Engineering Journey</title>
+  <desc id="desc">
+    Five areas of focus: Multi-Agent Systems, RAG Engineering,
+    LLM Integration, AI Workflow Design and Python Engineering.
+  </desc>
 
   <defs>
-
+    <!-- Cyberpunk background -->
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="100%" stop-color="#1A0A2E"/>
+      <stop offset="0%" stop-color="#100B1F"/>
+      <stop offset="55%" stop-color="#1B1031"/>
+      <stop offset="100%" stop-color="#071D29"/>
     </linearGradient>
 
-    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF6F61"/>
-      <stop offset="25%" stop-color="#FFD700"/>
-      <stop offset="50%" stop-color="#00FF7F"/>
-      <stop offset="75%" stop-color="#00BFFF"/>
-      <stop offset="100%" stop-color="#8A2BE2"/>
+    <!-- Neon border -->
+    <linearGradient id="neonBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#B44CFF"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
     </linearGradient>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
+    <!-- Pink and turquoise text gradients -->
+    <linearGradient id="heading" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="100%" stop-color="#B44CFF"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
+    </linearGradient>
+
+    <!-- Neon glow -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle grid -->
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path
+        d="M 30 0 L 0 0 0 30"
+        fill="none"
+        stroke="#A855F7"
+        stroke-width="0.5"
+        opacity="0.13"
+      />
+    </pattern>
   </defs>
 
-  <rect width="900" height="320" rx="20"
-        fill="url(#bg)"
-        stroke="url(#border)"
-        stroke-width="3"/>
+  <!-- Main background -->
+  <rect
+    x="1.5"
+    y="1.5"
+    width="897"
+    height="337"
+    rx="20"
+    fill="url(#bg)"
+    stroke="url(#neonBorder)"
+    stroke-width="2"
+  />
 
+  <rect
+    x="3"
+    y="3"
+    width="894"
+    height="334"
+    rx="18"
+    fill="url(#grid)"
+  />
+
+  <!-- Decorative neon nodes -->
+  <circle cx="35" cy="35" r="3" fill="#00F5D4" filter="url(#softGlow)"/>
+  <circle cx="865" cy="35" r="3" fill="#FF2E93" filter="url(#softGlow)"/>
+  <circle cx="35" cy="305" r="3" fill="#FF2E93" filter="url(#softGlow)"/>
+  <circle cx="865" cy="305" r="3" fill="#00F5D4" filter="url(#softGlow)"/>
+
+  <!-- Heading -->
   <text
-      x="450"
-      y="48"
-      text-anchor="middle"
-      font-size="28"
-      font-family="Arial"
-      fill="#FFFFFF"
-      font-weight="bold">
-
-      🏆 Developer Achievements
-
+    x="450"
+    y="45"
+    text-anchor="middle"
+    font-family="Segoe UI, Arial, sans-serif"
+    font-size="25"
+    font-weight="700"
+    fill="url(#heading)"
+    filter="url(#softGlow)"
+  >
+    AGENTIC AI ENGINEERING
   </text>
 
-  <!-- Trophy 1 -->
+  <text
+    x="450"
+    y="68"
+    text-anchor="middle"
+    font-family="Segoe UI, Arial, sans-serif"
+    font-size="11"
+    letter-spacing="2"
+    fill="#F8F7FF"
+    opacity="0.8"
+  >
+    BUILDING INTELLIGENT SYSTEMS • LEARNING BY CREATING
+  </text>
 
-  <g transform="translate(45,90)">
+  <!-- Card 1: Multi-Agent Systems -->
+  <g transform="translate(30, 95)">
+    <rect
+      width="158"
+      height="170"
+      rx="13"
+      fill="#1B1031"
+      stroke="#FF2E93"
+      stroke-width="1.5"
+    />
 
-    <rect width="140" height="170" rx="18"
-          fill="#141b28"
-          stroke="#FF6F61"
-          stroke-width="2"/>
+    <path
+      d="M15 1 H143"
+      stroke="#FF2E93"
+      stroke-width="2"
+      filter="url(#softGlow)"
+    />
 
-    <text x="70" y="52" text-anchor="middle"
-          font-size="46">🤖</text>
+    <text x="79" y="53" text-anchor="middle" font-size="39">🤖</text>
 
-    <text x="70" y="95"
-          text-anchor="middle"
-          font-size="15"
-          fill="#FFFFFF"
-          font-weight="bold">
-
-          AI Builder
-
+    <text
+      x="79" y="88"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#FF2E93"
+    >
+      Multi-Agent
     </text>
 
-    <text x="70" y="122"
-          text-anchor="middle"
-          font-size="12"
-          fill="#AAAAAA">
-
-          LLM Projects
-
+    <text
+      x="79" y="106"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#F8F7FF"
+    >
+      Systems
     </text>
 
+    <text
+      x="79" y="135"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="11"
+      fill="#C4B5D8"
+    >
+      6 Domain Agents
+    </text>
+
+    <text
+      x="79" y="151"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="10"
+      fill="#00F5D4"
+    >
+      Tool Calling
+    </text>
   </g>
 
-  <!-- Trophy 2 -->
+  <!-- Card 2: RAG Engineering -->
+  <g transform="translate(204, 95)">
+    <rect
+      width="158"
+      height="170"
+      rx="13"
+      fill="#1B1031"
+      stroke="#00F5D4"
+      stroke-width="1.5"
+    />
 
-  <g transform="translate(215,90)">
+    <path
+      d="M15 1 H143"
+      stroke="#00F5D4"
+      stroke-width="2"
+      filter="url(#softGlow)"
+    />
 
-    <rect width="140" height="170" rx="18"
-          fill="#141b28"
-          stroke="#FFD700"
-          stroke-width="2"/>
+    <text x="79" y="53" text-anchor="middle" font-size="39">📚</text>
 
-    <text x="70" y="52"
-          text-anchor="middle"
-          font-size="46">
-
-          ⚙️
-
+    <text
+      x="79" y="88"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#00F5D4"
+    >
+      RAG
     </text>
 
-    <text x="70"
-          y="95"
-          text-anchor="middle"
-          font-size="15"
-          fill="white"
-          font-weight="bold">
-
-          Backend
-
+    <text
+      x="79" y="106"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#F8F7FF"
+    >
+      Engineering
     </text>
 
-    <text x="70"
-          y="122"
-          text-anchor="middle"
-          font-size="12"
-          fill="#AAAAAA">
-
-          FastAPI • Flask
-
+    <text
+      x="79" y="135"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="11"
+      fill="#C4B5D8"
+    >
+      PDF Processing
     </text>
 
+    <text
+      x="79" y="151"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="10"
+      fill="#00F5D4"
+    >
+      Document Retrieval
+    </text>
   </g>
 
-  <!-- Trophy 3 -->
+  <!-- Card 3: LLM Integration -->
+  <g transform="translate(378, 95)">
+    <rect
+      width="158"
+      height="170"
+      rx="13"
+      fill="#1B1031"
+      stroke="#B44CFF"
+      stroke-width="1.5"
+    />
 
-  <g transform="translate(385,90)">
+    <path
+      d="M15 1 H143"
+      stroke="#B44CFF"
+      stroke-width="2"
+      filter="url(#softGlow)"
+    />
 
-    <rect width="140"
-          height="170"
-          rx="18"
-          fill="#141b28"
-          stroke="#00BFFF"
-          stroke-width="2"/>
+    <text x="79" y="53" text-anchor="middle" font-size="39">🧠</text>
 
-    <text x="70"
-          y="52"
-          text-anchor="middle"
-          font-size="46">
-
-          🐍
-
+    <text
+      x="79" y="88"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#B44CFF"
+    >
+      LLM
     </text>
 
-    <text x="70"
-          y="95"
-          text-anchor="middle"
-          font-size="15"
-          fill="white"
-          font-weight="bold">
-
-          Python
-
+    <text
+      x="79" y="106"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#F8F7FF"
+    >
+      Integration
     </text>
 
-    <text x="70"
-          y="122"
-          text-anchor="middle"
-          font-size="12"
-          fill="#AAAAAA">
-
-          Automation
-
+    <text
+      x="79" y="135"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="11"
+      fill="#C4B5D8"
+    >
+      LangChain
     </text>
 
+    <text
+      x="79" y="151"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="10"
+      fill="#00F5D4"
+    >
+      Groq • Llama
+    </text>
   </g>
 
-  <!-- Trophy 4 -->
+  <!-- Card 4: AI Workflow Design -->
+  <g transform="translate(552, 95)">
+    <rect
+      width="158"
+      height="170"
+      rx="13"
+      fill="#1B1031"
+      stroke="#FF2E93"
+      stroke-width="1.5"
+    />
 
-  <g transform="translate(555,90)">
+    <path
+      d="M15 1 H143"
+      stroke="#FF2E93"
+      stroke-width="2"
+      filter="url(#softGlow)"
+    />
 
-    <rect width="140"
-          height="170"
-          rx="18"
-          fill="#141b28"
-          stroke="#00FF7F"
-          stroke-width="2"/>
+    <text x="79" y="53" text-anchor="middle" font-size="39">⚙️</text>
 
-    <text x="70"
-          y="52"
-          text-anchor="middle"
-          font-size="46">
-
-          🚀
-
+    <text
+      x="79" y="88"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#FF2E93"
+    >
+      AI Workflow
     </text>
 
-    <text x="70"
-          y="95"
-          text-anchor="middle"
-          font-size="15"
-          fill="white"
-          font-weight="bold">
-
-          Full Stack
-
+    <text
+      x="79" y="106"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#F8F7FF"
+    >
+      Design
     </text>
 
-    <text x="70"
-          y="122"
-          text-anchor="middle"
-          font-size="12"
-          fill="#AAAAAA">
-
-          React • Node
-
+    <text
+      x="79" y="135"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="11"
+      fill="#C4B5D8"
+    >
+      Writer-Reviewer
     </text>
 
+    <text
+      x="79" y="151"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="10"
+      fill="#00F5D4"
+    >
+      Orchestration
+    </text>
   </g>
 
-  <!-- Trophy 5 -->
+  <!-- Card 5: Python Engineering -->
+  <g transform="translate(726, 95)">
+    <rect
+      width="158"
+      height="170"
+      rx="13"
+      fill="#1B1031"
+      stroke="#00F5D4"
+      stroke-width="1.5"
+    />
 
-  <g transform="translate(725,90)">
+    <path
+      d="M15 1 H143"
+      stroke="#00F5D4"
+      stroke-width="2"
+      filter="url(#softGlow)"
+    />
 
-    <rect width="140"
-          height="170"
-          rx="18"
-          fill="#141b28"
-          stroke="#8A2BE2"
-          stroke-width="2"/>
+    <text x="79" y="53" text-anchor="middle" font-size="39">🐍</text>
 
-    <text x="70"
-          y="52"
-          text-anchor="middle"
-          font-size="46">
-
-          📚
-
+    <text
+      x="79" y="88"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#00F5D4"
+    >
+      Python
     </text>
 
-    <text x="70"
-          y="95"
-          text-anchor="middle"
-          font-size="15"
-          fill="white"
-          font-weight="bold">
-
-          Lifelong Learner
-
+    <text
+      x="79" y="106"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="14"
+      font-weight="700"
+      fill="#F8F7FF"
+    >
+      Engineering
     </text>
 
-    <text x="70"
-          y="122"
-          text-anchor="middle"
-          font-size="12"
-          fill="#AAAAAA">
-
-          IBM • Cisco
-
+    <text
+      x="79" y="135"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="11"
+      fill="#C4B5D8"
+    >
+      Streamlit • SQLite
     </text>
 
+    <text
+      x="79" y="151"
+      text-anchor="middle"
+      font-family="Segoe UI, Arial"
+      font-size="10"
+      fill="#00F5D4"
+    >
+      FastAPI
+    </text>
   </g>
 
-  <!-- Animated glowing line -->
-
-  <line x1="90" y1="286"
-        x2="810"
-        y2="286"
-        stroke="url(#border)"
-        stroke-width="3"
-        filter="url(#glow)">
-
+  <!-- Bottom neon line -->
+  <line
+    x1="90"
+    y1="292"
+    x2="810"
+    y2="292"
+    stroke="url(#neonBorder)"
+    stroke-width="2"
+    filter="url(#glow)"
+    stroke-dasharray="12 7"
+  >
     <animate
-      attributeName="stroke-dasharray"
-      values="0,800;800,0;0,800"
-      dur="5s"
-      repeatCount="indefinite"/>
-
+      attributeName="stroke-dashoffset"
+      values="0;-38"
+      dur="4s"
+      repeatCount="indefinite"
+    />
   </line>
 
+  <text
+    x="450"
+    y="319"
+    text-anchor="middle"
+    font-family="Segoe UI, Arial"
+    font-size="11"
+    letter-spacing="2"
+    fill="#C4B5D8"
+  >
+    AQSA RASHEED • ASPIRING AGENTIC AI ENGINEER
+  </text>
 </svg>
