@@ -1,4 +1,4 @@
- 
+
 <div align="center">
 
 <picture>
@@ -10,6 +10,7 @@
 <br>
 
 ### ASPIRING AGENTIC AI ENGINEER
+
 **Building Intelligent Agents • RAG Systems • Multi-Agent Workflows**
 
 <p>
@@ -17,6 +18,14 @@
   <img src="https://img.shields.io/badge/LLM%20Apps-RAG-06B6D4?style=for-the-badge">
   <img src="https://img.shields.io/badge/Location-Lahore%2C%20Pakistan-22C55E?style=for-the-badge">
 </p>
+
+<br>
+
+<img
+  src="./assets/lanyard.svg"
+  width="280"
+  alt="Aqsa Rasheed - Agentic AI Profile ID Card"
+/>
 
 </div>
 
@@ -47,7 +56,7 @@ Currently exploring and building with **LangChain, LangGraph, LangSmith, RAG, an
 
 <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white">
 <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white">
-<img src="https://img.shields.io/badge/LangSmith-6E40C9?style=for-the-badge&logoColor=white">
+<img src="https://img.shields.io/badge/LangSmith-Exploring-6E40C9?style=for-the-badge">
 
 ### LLM & RAG Engineering
 
@@ -90,6 +99,7 @@ Currently exploring and building with **LangChain, LangGraph, LangSmith, RAG, an
 ## 🚀 Featured Agentic AI Projects
 
 ### 🤖 Multi-Agent AI Hub
+
 **Python • LangChain • Streamlit • SQLite • Groq**
 
 A modular multi-agent application featuring six domain-specific agents: Business, Medical, Finance, Education, Food, and Research.
@@ -102,6 +112,7 @@ A modular multi-agent application featuring six domain-specific agents: Business
 - Engineered a deterministic nine-tool financial analysis pipeline for real-estate investment evaluation, including ROI, cash flow, and risk assessment.
 
 ### 📄 Chat with PDF
+
 **Python • LangChain • RAG • LLMs**
 
 An AI-powered document question-answering application that allows users to upload PDF documents and ask questions about their content.
@@ -112,11 +123,13 @@ An AI-powered document question-answering application that allows users to uploa
 - Uses an LLM to generate answers grounded in retrieved document context.
 
 ### 💇 Salon Agent
+
 **Python • Agentic AI • LLMs**
 
 A small domain-specific agent project exploring how AI agents can assist with salon-related queries and workflows.
 
 ### 🛒 E-commerce Agent
+
 **Python • Agentic AI • LLMs**
 
 A small agent project exploring AI-assisted e-commerce interactions and task workflows.
@@ -163,11 +176,11 @@ A small agent project exploring AI-assisted e-commerce interactions and task wor
 
 ---
 
-## 🏆 GitHub Achievements
+## 🏆 Agentic AI Highlights
 
 <div align="center">
 
-<img src="./assets/trophies.svg" width="95%" alt="GitHub Trophies">
+<img src="./assets/trophies.svg" width="95%" alt="Agentic AI Skills and Project Highlights">
 
 </div>
 
