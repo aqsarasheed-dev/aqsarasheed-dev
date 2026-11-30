@@ -1,111 +1,299 @@
-<svg width="280" height="420" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
+
+<svg width="280" height="420" viewBox="0 0 280 420"
+     xmlns="http://www.w3.org/2000/svg">
+
   <defs>
+    <!-- Card background -->
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A0A2E"/>
-      <stop offset="100%" style="stop-color:#0D1117"/>
+      <stop offset="0%" stop-color="#251044"/>
+      <stop offset="50%" stop-color="#140D25"/>
+      <stop offset="100%" stop-color="#081C27"/>
     </linearGradient>
+
+    <!-- Cyberpunk neon gradient -->
     <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%"   style="stop-color:#FF6F61"/>
-      <stop offset="20%"  style="stop-color:#FFD700"/>
-      <stop offset="40%"  style="stop-color:#00FF7F"/>
-      <stop offset="60%"  style="stop-color:#00BFFF"/>
-      <stop offset="80%"  style="stop-color:#FF4081"/>
-      <stop offset="100%" style="stop-color:#8A2BE2"/>
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#B44CFF"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
     </linearGradient>
+
     <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF6F61"/>
-      <stop offset="100%" style="stop-color:#8A2BE2"/>
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
     </linearGradient>
+
+    <linearGradient id="lanyardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
+    </linearGradient>
+
+    <!-- Card shadow -->
     <filter id="cardShadow">
-      <feDropShadow dx="4" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+      <feDropShadow dx="3" dy="8" stdDeviation="8"
+                    flood-color="#000000" flood-opacity=".65"/>
     </filter>
+
+    <!-- Pink glow -->
+    <filter id="pinkGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#FF2E93" flood-opacity=".85"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Cyan glow -->
+    <filter id="cyanGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#00F5D4" flood-opacity=".85"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip card content -->
     <clipPath id="cardClip">
       <rect x="30" y="60" width="220" height="330" rx="14"/>
     </clipPath>
+
+    <style>
+      .pulse {
+        animation: pulse 2.5s ease-in-out infinite;
+      }
+
+      .pulse2 {
+        animation: pulse 3.5s ease-in-out infinite alternate;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: .45; }
+        50% { opacity: 1; }
+      }
+    </style>
   </defs>
 
-  <!-- Lanyard string with swing animation -->
+  <!-- Animated lanyard -->
   <g>
-    <animateTransform attributeName="transform" type="rotate"
-      values="-4 140 0; 4 140 0; -4 140 0" dur="3s" repeatCount="indefinite"/>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="-3 140 0; 3 140 0; -3 140 0"
+      dur="4s"
+      repeatCount="indefinite"/>
 
     <!-- Lanyard cord -->
-    <path d="M 100 0 Q 110 30 130 45 Q 140 52 150 45 Q 170 30 180 0"
-      fill="none" stroke="#8A2BE2" stroke-width="3" opacity="0.7"/>
+    <path d="M100 0 Q110 30 130 45 Q140 52 150 45 Q170 30 180 0"
+          fill="none"
+          stroke="url(#lanyardGrad)"
+          stroke-width="4"
+          opacity=".9"
+          filter="url(#pinkGlow)"/>
 
-    <!-- Lanyard clip -->
-    <rect x="127" y="44" width="26" height="20" rx="4" fill="#FFD700"/>
-    <rect x="133" y="50" width="14" height="8" rx="2" fill="#1A0A2E"/>
+    <!-- Cord highlight -->
+    <path d="M108 4 Q117 29 135 43"
+          fill="none"
+          stroke="#00F5D4"
+          stroke-width="1"
+          opacity=".8"/>
+
+    <!-- Metal clip -->
+    <rect x="127" y="44" width="26" height="20"
+          rx="4" fill="#00F5D4"
+          filter="url(#cyanGlow)"/>
+
+    <rect x="133" y="49" width="14" height="9"
+          rx="2" fill="#251044"/>
 
     <!-- Card -->
     <g filter="url(#cardShadow)">
+
       <!-- Card body -->
-      <rect x="30" y="62" width="220" height="330" rx="14" fill="url(#cardBg)"/>
+      <rect x="30" y="62" width="220" height="330"
+            rx="14" fill="url(#cardBg)"/>
 
-      <!-- Card border rainbow -->
-      <rect x="30" y="62" width="220" height="330" rx="14" fill="none"
-        stroke="url(#stripeGrad)" stroke-width="3"/>
+      <!-- Neon border -->
+      <rect x="30" y="62" width="220" height="330"
+            rx="14" fill="none"
+            stroke="url(#stripeGrad)"
+            stroke-width="2.5"
+            filter="url(#pinkGlow)"/>
 
-      <!-- Top stripe -->
-      <rect x="30" y="62" width="220" height="8" rx="0" fill="url(#stripeGrad)" clip-path="url(#cardClip)"/>
+      <!-- Top neon stripe -->
+      <rect x="30" y="62" width="220" height="8"
+            fill="url(#stripeGrad)"
+            clip-path="url(#cardClip)"/>
 
-      <!-- Company name area -->
-      <rect x="50" y="82" width="180" height="28" rx="4" fill="#FF6F61" opacity="0.15"/>
-      <text x="140" y="102" text-anchor="middle" font-family="'Courier New',monospace"
-        font-size="11" font-weight="700" fill="#FF6F61" letter-spacing="3">DEVELOPER ID</text>
+      <!-- Subtle circuit pattern -->
+      <g stroke="#00F5D4" stroke-width=".8" opacity=".15"
+         fill="none" clip-path="url(#cardClip)">
+        <path d="M40 130H65L75 120H90"/>
+        <path d="M190 125H215L230 110"/>
+        <path d="M40 225H55L65 215"/>
+        <path d="M205 220H230"/>
+        <circle cx="65" cy="130" r="3"/>
+        <circle cx="215" cy="125" r="3"/>
+        <circle cx="220" cy="220" r="3"/>
+      </g>
 
-      <!-- Avatar circle -->
-      <circle cx="140" cy="172" r="52" fill="url(#avatarGrad)" opacity="0.2"/>
-      <circle cx="140" cy="172" r="52" fill="none" stroke="url(#stripeGrad)" stroke-width="3"/>
-      <!-- AR initials -->
-      <text x="140" y="180" text-anchor="middle" font-family="'Arial Black',sans-serif"
-        font-size="34" font-weight="900" fill="#FFFFFF" opacity="0.9">AR</text>
+      <!-- Header -->
+      <rect x="50" y="82" width="180" height="28"
+            rx="5" fill="#FF2E93" opacity=".13"
+            stroke="#FF2E93" stroke-opacity=".65"/>
+
+      <text x="140" y="101"
+            text-anchor="middle"
+            font-family="Courier New, monospace"
+            font-size="11"
+            font-weight="bold"
+            fill="#FF75B7"
+            letter-spacing="2">
+        AGENT IDENTITY
+      </text>
+
+      <!-- Avatar outer glow -->
+      <circle cx="140" cy="172" r="56"
+              fill="#FF2E93" opacity=".08"
+              filter="url(#pinkGlow)"/>
+
+      <!-- Avatar background -->
+      <circle cx="140" cy="172" r="51"
+              fill="url(#avatarGrad)" opacity=".15"/>
+
+      <!-- Avatar neon ring -->
+      <circle cx="140" cy="172" r="52"
+              fill="none"
+              stroke="url(#stripeGrad)"
+              stroke-width="3"
+              filter="url(#pinkGlow)"/>
+
+      <circle cx="140" cy="172" r="44"
+              fill="#160D28"
+              stroke="#00F5D4"
+              stroke-opacity=".35"
+              stroke-width="1"/>
+
+      <!-- Initials -->
+      <text x="140" y="183"
+            text-anchor="middle"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="34"
+            font-weight="900"
+            fill="#F8F7FF">
+        AR
+      </text>
+
+      <!-- Small glowing nodes -->
+      <circle cx="95" cy="172" r="3"
+              fill="#00F5D4" filter="url(#cyanGlow)"/>
+      <circle cx="185" cy="172" r="3"
+              fill="#FF2E93" filter="url(#pinkGlow)"/>
 
       <!-- Name -->
-      <text x="140" y="248" text-anchor="middle" font-family="'Arial Black',sans-serif"
-        font-size="20" font-weight="900" fill="#FFFFFF" letter-spacing="1">AQSA RASHEED</text>
+      <text x="140" y="248"
+            text-anchor="middle"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="18"
+            font-weight="900"
+            fill="#F8F7FF"
+            letter-spacing=".5">
+        AQSA RASHEED
+      </text>
 
       <!-- Role -->
-      <text x="140" y="268" text-anchor="middle" font-family="'Courier New',monospace"
-        font-size="11" fill="#FF6F61" letter-spacing="2">Full-Stack Learner</text>
+      <text x="140" y="268"
+            text-anchor="middle"
+            font-family="Courier New, monospace"
+            font-size="10"
+            font-weight="bold"
+            fill="#FF5EAB"
+            letter-spacing="1">
+        AGENTIC AI ENGINEER
+      </text>
 
       <!-- Divider -->
-      <line x1="60" y1="282" x2="220" y2="282" stroke="url(#stripeGrad)" stroke-width="1.5" opacity="0.6"/>
+      <line x1="60" y1="282" x2="220" y2="282"
+            stroke="url(#stripeGrad)"
+            stroke-width="1.5"
+            opacity=".9"/>
 
-      <!-- Info rows -->
-      <text x="60" y="302" font-family="'Courier New',monospace" font-size="10" fill="#8A2BE2" letter-spacing="1">UNIVERSITY</text>
-      <text x="60" y="316" font-family="'Courier New',monospace" font-size="10" fill="#B0E4CC">UE Lahore · BSIT · 2025</text>
+      <!-- Information -->
+      <text x="60" y="302"
+            font-family="Courier New, monospace"
+            font-size="9"
+            fill="#00F5D4"
+            letter-spacing="1">
+        EDUCATION
+      </text>
 
-      <text x="60" y="335" font-family="'Courier New',monospace" font-size="10" fill="#FFD700" letter-spacing="1">CGPA</text>
-      <text x="60" y="349" font-family="'Courier New',monospace" font-size="10" fill="#B0E4CC">3.25 / 4.0</text>
+      <text x="60" y="316"
+            font-family="Courier New, monospace"
+            font-size="10"
+            fill="#E4DDF5">
+        BSIT · UE Lahore · 2025
+      </text>
 
-      <text x="155" y="335" font-family="'Courier New',monospace" font-size="10" fill="#00BFFF" letter-spacing="1">STATUS</text>
-      <text x="155" y="349" font-family="'Courier New',monospace" font-size="10" fill="#00FF7F">Open to Work</text>
+      <text x="60" y="337"
+            font-family="Courier New, monospace"
+            font-size="9"
+            fill="#FF75B7"
+            letter-spacing="1">
+        AI TOOLKIT
+      </text>
 
-      <!-- Barcode-style decoration -->
-      <rect x="80" y="362" width="3" height="18" fill="#8A2BE2" opacity="0.6"/>
-      <rect x="86" y="362" width="5" height="18" fill="#FF6F61" opacity="0.6"/>
-      <rect x="94" y="362" width="2" height="18" fill="#FFD700" opacity="0.6"/>
-      <rect x="99" y="362" width="6" height="18" fill="#00BFFF" opacity="0.6"/>
-      <rect x="108" y="362" width="3" height="18" fill="#FF4081" opacity="0.6"/>
-      <rect x="114" y="362" width="4" height="18" fill="#8A2BE2" opacity="0.6"/>
-      <rect x="121" y="362" width="2" height="18" fill="#FF6F61" opacity="0.6"/>
-      <rect x="126" y="362" width="5" height="18" fill="#FFD700" opacity="0.6"/>
-      <rect x="134" y="362" width="3" height="18" fill="#00FF7F" opacity="0.6"/>
-      <rect x="140" y="362" width="6" height="18" fill="#00BFFF" opacity="0.6"/>
-      <rect x="149" y="362" width="2" height="18" fill="#FF4081" opacity="0.6"/>
-      <rect x="154" y="362" width="4" height="18" fill="#8A2BE2" opacity="0.6"/>
-      <rect x="161" y="362" width="3" height="18" fill="#FF6F61" opacity="0.6"/>
-      <rect x="167" y="362" width="5" height="18" fill="#FFD700" opacity="0.6"/>
-      <rect x="175" y="362" width="2" height="18" fill="#00FF7F" opacity="0.6"/>
-      <rect x="180" y="362" width="4" height="18" fill="#00BFFF" opacity="0.6"/>
-      <rect x="187" y="362" width="3" height="18" fill="#8A2BE2" opacity="0.6"/>
+      <text x="60" y="351"
+            font-family="Courier New, monospace"
+            font-size="9"
+            fill="#E4DDF5">
+        LangChain · LangGraph
+      </text>
 
-      <text x="140" y="396" text-anchor="middle" font-family="'Courier New',monospace"
-        font-size="8" fill="#B0E4CC" opacity="0.4" letter-spacing="1">aqsarasheed-dev</text>
+      <text x="60" y="366"
+            font-family="Courier New, monospace"
+            font-size="9"
+            fill="#E4DDF5">
+        RAG · LangSmith · Python
+      </text>
+
+      <!-- Barcode decoration -->
+      <g opacity=".8">
+        <rect x="80" y="374" width="3" height="10" fill="#FF2E93"/>
+        <rect x="86" y="374" width="5" height="10" fill="#00F5D4"/>
+        <rect x="94" y="374" width="2" height="10" fill="#B44CFF"/>
+        <rect x="99" y="374" width="6" height="10" fill="#FF2E93"/>
+        <rect x="108" y="374" width="3" height="10" fill="#00F5D4"/>
+        <rect x="114" y="374" width="4" height="10" fill="#B44CFF"/>
+        <rect x="121" y="374" width="2" height="10" fill="#FF2E93"/>
+        <rect x="126" y="374" width="5" height="10" fill="#00F5D4"/>
+        <rect x="134" y="374" width="3" height="10" fill="#B44CFF"/>
+        <rect x="140" y="374" width="6" height="10" fill="#FF2E93"/>
+        <rect x="149" y="374" width="2" height="10" fill="#00F5D4"/>
+        <rect x="154" y="374" width="4" height="10" fill="#B44CFF"/>
+        <rect x="161" y="374" width="3" height="10" fill="#FF2E93"/>
+        <rect x="167" y="374" width="5" height="10" fill="#00F5D4"/>
+        <rect x="175" y="374" width="2" height="10" fill="#B44CFF"/>
+        <rect x="180" y="374" width="4" height="10" fill="#FF2E93"/>
+        <rect x="187" y="374" width="3" height="10" fill="#00F5D4"/>
+      </g>
+
+      <!-- Bottom username -->
+      <text x="140" y="405"
+            text-anchor="middle"
+            font-family="Courier New, monospace"
+            font-size="8"
+            fill="#A99BBE"
+            letter-spacing="1">
+        aqsarasheed-dev
+      </text>
 
       <!-- Bottom stripe -->
-      <rect x="30" y="384" width="220" height="8" rx="0" fill="url(#stripeGrad)" clip-path="url(#cardClip)"/>
+      <rect x="30" y="384" width="220" height="8"
+            fill="url(#stripeGrad)"
+            clip-path="url(#cardClip)"/>
+
     </g>
   </g>
 </svg>
