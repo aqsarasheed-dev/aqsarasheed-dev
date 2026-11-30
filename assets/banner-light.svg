@@ -1,81 +1,168 @@
-<svg width="900" height="280" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="360" viewBox="0 0 1200 360">
+
   <defs>
-    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFF8F0;stop-opacity:1"/>
-      <stop offset="50%" style="stop-color:#FFF0F5;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#F0F4FF;stop-opacity:1"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8FC"/>
+      <stop offset="55%" stop-color="#F4F0FF"/>
+      <stop offset="100%" stop-color="#E9FBFA"/>
     </linearGradient>
-    <linearGradient id="nameGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#FF4500"/>
-      <stop offset="35%" style="stop-color:#B8860B"/>
-      <stop offset="70%" style="stop-color:#0077B5"/>
-      <stop offset="100%" style="stop-color:#4B0082"/>
+
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#00BFAF"/>
     </linearGradient>
-    <filter id="glowL">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+    <filter id="pinkGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feFlood flood-color="#FF2E93" flood-opacity=".45"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
-    <clipPath id="bannerClipL"><rect width="900" height="280" rx="16"/></clipPath>
+
+    <filter id="cyanGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feFlood flood-color="#00BFAF" flood-opacity=".5"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <style>
+      .pulse {
+        animation: pulse 3s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: .5; }
+        50% { opacity: 1; }
+      }
+    </style>
   </defs>
-  <g clip-path="url(#bannerClipL)">
-    <rect width="900" height="280" fill="url(#bgLight)"/>
-    <pattern id="dotsL" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#8A2BE2" opacity="0.1"/>
-    </pattern>
-    <rect width="900" height="280" fill="url(#dotsL)"/>
-    <circle cx="100" cy="80" r="60" fill="#FF6F61" opacity="0.08"/>
-    <circle cx="800" cy="180" r="80" fill="#8A2BE2" opacity="0.06"/>
-    <!-- Top stripe -->
-    <rect x="0" y="0" width="128" height="5" fill="#FF6F61"/>
-    <rect x="128" y="0" width="129" height="5" fill="#FFD700"/>
-    <rect x="257" y="0" width="129" height="5" fill="#00b359"/>
-    <rect x="386" y="0" width="129" height="5" fill="#0099CC"/>
-    <rect x="515" y="0" width="129" height="5" fill="#FF4081"/>
-    <rect x="644" y="0" width="128" height="5" fill="#8A2BE2"/>
-    <rect x="772" y="0" width="128" height="5" fill="#FF6F61"/>
-    <!-- Status -->
-    <rect x="32" y="22" width="160" height="26" rx="13" fill="none" stroke="#00b359" stroke-width="1.5"/>
-    <circle cx="50" cy="35" r="5" fill="#00b359">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <text x="62" y="40" font-family="'Courier New',monospace" font-size="11" fill="#00b359" font-weight="600">Open to Work</text>
-    <!-- Name -->
-    <text x="450" y="115" text-anchor="middle" font-family="'Arial Black','Arial',sans-serif"
-      font-size="68" font-weight="900" fill="url(#nameGradLight)" filter="url(#glowL)"
-      letter-spacing="4">AQSA RASHEED</text>
-    <line x1="120" y1="128" x2="780" y2="128" stroke="url(#nameGradLight)" stroke-width="3" opacity="0.4">
-      <animate attributeName="x1" values="450;120;450" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="450;780;450" dur="3s" repeatCount="indefinite"/>
-    </line>
-    <text x="450" y="165" text-anchor="middle" font-family="'Courier New',monospace"
-      font-size="18" fill="#333333" letter-spacing="2">
-      BS IT Graduate  ·  Full-Stack Learner  ·  Lahore 🇵🇰
-    </text>
-    <rect x="200" y="185" width="500" height="44" rx="8" fill="#333333" opacity="0.04"/>
-    <rect x="200" y="185" width="500" height="44" rx="8" fill="none" stroke="#FF6F61" stroke-width="1.5" opacity="0.5"/>
-    <text x="230" y="213" font-family="'Courier New',monospace" font-size="14" fill="#FF6F61">$ </text>
-    <text x="254" y="213" font-family="'Courier New',monospace" font-size="14" fill="#333">Building real projects every day</text>
-    <rect x="620" y="200" width="3" height="18" fill="#333">
-      <animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/>
-    </rect>
-    <!-- Tech tags -->
-    <rect x="218" y="244" width="74" height="22" rx="4" fill="none" stroke="#FF4500" stroke-width="1.2"/>
-    <text x="255" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#FF4500">React.js</text>
-    <rect x="302" y="244" width="74" height="22" rx="4" fill="none" stroke="#0077B5" stroke-width="1.2"/>
-    <text x="339" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#0077B5">Node.js</text>
-    <rect x="386" y="244" width="74" height="22" rx="4" fill="none" stroke="#B8860B" stroke-width="1.2"/>
-    <text x="423" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#B8860B">Supabase</text>
-    <rect x="470" y="244" width="74" height="22" rx="4" fill="none" stroke="#00b359" stroke-width="1.2"/>
-    <text x="507" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#00b359">Firebase</text>
-    <rect x="554" y="244" width="90" height="22" rx="4" fill="none" stroke="#4B0082" stroke-width="1.2"/>
-    <text x="599" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#4B0082">JavaScript</text>
-    <!-- Bottom stripe -->
-    <rect x="0" y="275" width="128" height="5" fill="#FF6F61"/>
-    <rect x="128" y="275" width="129" height="5" fill="#FFD700"/>
-    <rect x="257" y="275" width="129" height="5" fill="#00b359"/>
-    <rect x="386" y="275" width="129" height="5" fill="#0099CC"/>
-    <rect x="515" y="275" width="129" height="5" fill="#FF4081"/>
-    <rect x="644" y="275" width="128" height="5" fill="#8A2BE2"/>
-    <rect x="772" y="275" width="128" height="5" fill="#FF6F61"/>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="22" fill="url(#background)"/>
+
+  <!-- Ambient glow -->
+  <ellipse cx="210" cy="100" rx="220" ry="140"
+           fill="#FF2E93" opacity=".10" filter="url(#softGlow)"/>
+  <ellipse cx="1000" cy="170" rx="230" ry="150"
+           fill="#00BFAF" opacity=".10" filter="url(#softGlow)"/>
+
+  <!-- Grid -->
+  <g stroke="#8B5CF6" stroke-width=".7" opacity=".10">
+    <path d="M0 60H1200 M0 120H1200 M0 180H1200 M0 240H1200 M0 300H1200"/>
+    <path d="M100 0V360 M200 0V360 M300 0V360 M400 0V360
+             M500 0V360 M600 0V360 M700 0V360 M800 0V360
+             M900 0V360 M1000 0V360 M1100 0V360"/>
   </g>
+
+  <!-- Decorative lines -->
+  <path d="M0 28H300L320 48H500"
+        fill="none" stroke="#FF2E93" stroke-width="1.5"
+        opacity=".6" filter="url(#pinkGlow)"/>
+
+  <path d="M800 330H970L990 310H1200"
+        fill="none" stroke="#00BFAF" stroke-width="1.5"
+        opacity=".7" filter="url(#cyanGlow)"/>
+
+  <!-- AI Network -->
+  <g fill="none" stroke="url(#neon)" stroke-width="2" opacity=".75">
+    <path d="M850 95L940 140L1040 75L1130 130L1080 235L970 260L850 195Z"/>
+    <path d="M940 140L970 260"/>
+    <path d="M1040 75L1080 235"/>
+    <path d="M850 195L940 140"/>
+    <path d="M940 140L1130 130"/>
+    <path d="M970 260L1130 130"/>
+  </g>
+
+  <!-- Network nodes -->
+  <g class="pulse">
+    <circle cx="850" cy="95" r="8" fill="#FF2E93" filter="url(#pinkGlow)"/>
+    <circle cx="940" cy="140" r="9" fill="#00BFAF" filter="url(#cyanGlow)"/>
+    <circle cx="1040" cy="75" r="7" fill="#FF2E93" filter="url(#pinkGlow)"/>
+    <circle cx="1130" cy="130" r="9" fill="#00BFAF" filter="url(#cyanGlow)"/>
+    <circle cx="1080" cy="235" r="8" fill="#FF2E93" filter="url(#pinkGlow)"/>
+    <circle cx="970" cy="260" r="8" fill="#00BFAF" filter="url(#cyanGlow)"/>
+    <circle cx="850" cy="195" r="6" fill="#FF2E93" filter="url(#pinkGlow)"/>
+  </g>
+
+  <!-- Main content -->
+  <g font-family="Arial, Helvetica, sans-serif">
+
+    <rect x="65" y="43" width="175" height="29" rx="14"
+          fill="#FF2E93" fill-opacity=".10"
+          stroke="#FF2E93" stroke-opacity=".8"/>
+
+    <circle cx="83" cy="57" r="4" fill="#00BFAF"/>
+
+    <text x="97" y="62" font-size="11" font-weight="bold"
+          letter-spacing="2" fill="#C21868">
+      AGENTIC AI ENGINEERING
+    </text>
+
+    <text x="65" y="151" font-size="70" 
+          font-weight="bold" letter-spacing="1.5"
+          fill="#21142F">
+      AQSA RASHEED
+    </text>
+
+    <rect x="65" y="171" width="460" height="3"
+          rx="2" fill="url(#neon)" filter="url(#pinkGlow)"/>
+
+    <text x="65" y="215" font-size="24"
+          font-weight="bold" fill="#D91B79">
+      Aspiring Agentic AI Engineer
+    </text>
+
+    <text x="65" y="250" font-size="15" fill="#51465F">
+      Designing intelligent agents &amp; multi-agent AI systems
+    </text>
+
+    <!-- Technology labels -->
+    <g font-size="13" font-weight="bold" text-anchor="middle">
+
+      <rect x="65" y="282" width="112" height="34" rx="8"
+            fill="#FF2E93" fill-opacity=".08" stroke="#FF2E93"/>
+      <text x="121" y="304" fill="#C21868">LangChain</text>
+
+      <rect x="190" y="282" width="112" height="34" rx="8"
+            fill="#00BFAF" fill-opacity=".08" stroke="#00BFAF"/>
+      <text x="246" y="304" fill="#087F76">LangGraph</text>
+
+      <rect x="315" y="282" width="70" height="34" rx="8"
+            fill="#A855F7" fill-opacity=".08" stroke="#A855F7"/>
+      <text x="350" y="304" fill="#7530B5">RAG</text>
+
+      <rect x="398" y="282" width="112" height="34" rx="8"
+            fill="#00BFAF" fill-opacity=".08" stroke="#00BFAF"/>
+      <text x="454" y="304" fill="#087F76">LangSmith</text>
+
+    </g>
+  </g>
+
+  <!-- Location -->
+  <text x="1135" y="330" text-anchor="end"
+        font-family="Arial, sans-serif"
+        font-size="12" letter-spacing="2"
+        fill="#746A82">
+    LAHORE · PAKISTAN
+  </text>
+
+  <!-- Border -->
+  <rect x="1" y="1" width="1198" height="358"
+        rx="22" fill="none"
+        stroke="url(#neon)" stroke-opacity=".7"
+        stroke-width="1.5"/>
+
 </svg>
